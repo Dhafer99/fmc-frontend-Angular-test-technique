@@ -1,0 +1,20 @@
+<div class="page-header"><div><a mat-button routerLink="/orders"><mat-icon>arrow_back</mat-icon> Retour aux commandes</a><h1>{{ isEdit ? 'Modifier la commande' : 'Nouvelle commande' }}</h1></div></div>
+@if (loading()) { <div class="state"><mat-spinner diameter="40" /></div> } @else {
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <mat-card><mat-card-content>
+    <mat-form-field appearance="outline" class="client-field"><mat-label>Client</mat-label><mat-select formControlName="clientId"><mat-option [value]="0">Sélectionner un client</mat-option>@for (client of clients(); track client.id) { <mat-option [value]="client.id">{{ client.prenomOuRaisonSociale }} {{ client.nom }}</mat-option> }</mat-select>@if (form.controls.clientId.hasError('required')) { <mat-error>Le client est obligatoire.</mat-error> }</mat-form-field>
+    <div class="section-title"><h2>Lignes de commande</h2><button mat-stroked-button type="button" (click)="addLine()"><mat-icon>add</mat-icon> Ajouter une ligne</button></div>
+    <div formArrayName="lines">
+      @for (line of lines.controls; track line; let i = $index) { <div class="line" [formGroupName]="i">
+        <mat-form-field appearance="outline" class="product-field"><mat-label>Produit</mat-label><mat-select formControlName="productId"><mat-option [value]="0">Sélectionner un produit</mat-option>@for (product of products(); track product.id) { <mat-option [value]="product.id">{{ product.reference }} — {{ product.nom }} (stock {{ product.quantiteStock }})</mat-option> }</mat-select></mat-form-field>
+        <mat-form-field appearance="outline" class="quantity-field"><mat-label>Quantité</mat-label><input matInput type="number" min="1" step="1" formControlName="quantite" />@if (line.get('quantite')?.hasError('positiveInteger')) { <mat-error>Entier supérieur à 0.</mat-error> }</mat-form-field>
+        <div class="line-values">@if (productFor(line); as product) { <span>PU HT : <strong>{{ product.prixUnitaireHT | currency:'EUR':'symbol':'1.2-2':'fr-FR' }}</strong></span>@if ((line.get('quantite')?.value || 0) > product.quantiteStock) { <small>Stock actuel dépassé (contrôle serveur à l’enregistrement).</small> } }<span>Total : <strong>{{ lineTotal(line) | currency:'EUR':'symbol':'1.2-2':'fr-FR' }}</strong></span></div>
+        <button mat-icon-button type="button" color="warn" [disabled]="lines.length === 1" (click)="removeLine(i)" aria-label="Retirer la ligne"><mat-icon>delete</mat-icon></button>
+      </div> }
+    </div>
+    @if (lines.hasError('duplicateProducts')) { <p class="form-error">Un même produit ne peut apparaître qu’une seule fois dans la commande.</p> }
+    @if (lines.length === 0) { <p class="form-error">Ajoutez au moins une ligne à la commande.</p> }
+  </mat-card-content></mat-card>
+  <mat-card class="recap"><mat-card-content><h2>Récapitulatif estimatif</h2><p>Les montants définitifs sont recalculés par le serveur.</p><div><span>Total HT estimé</span><strong>{{ totalHT() | currency:'EUR':'symbol':'1.2-2':'fr-FR' }}</strong></div><div><span>TVA (19 %)</span><strong>{{ (totalTTC() - totalHT()) | currency:'EUR':'symbol':'1.2-2':'fr-FR' }}</strong></div><div class="grand-total"><span>Total TTC estimé</span><strong>{{ totalTTC() | currency:'EUR':'symbol':'1.2-2':'fr-FR' }}</strong></div></mat-card-content></mat-card>
+  <div class="form-actions"><a mat-button routerLink="/orders">Annuler</a><button mat-flat-button color="primary" type="submit" [disabled]="saving() || form.invalid || lines.length === 0">@if (saving()) { <mat-spinner diameter="20" /> } @else { {{ isEdit ? 'Enregistrer les modifications' : 'Créer la commande' }} }</button></div>
+</form> }

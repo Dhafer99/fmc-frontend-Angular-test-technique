@@ -1,0 +1,36 @@
+<div class="page-header">
+  <div><h1>Commandes</h1><p>Suivez les commandes et leur impact sur le stock.</p></div>
+  <a mat-flat-button color="primary" routerLink="/orders/new"><mat-icon>add</mat-icon> Nouvelle commande</a>
+</div>
+
+<mat-card>
+  <mat-card-content>
+    <div class="filters">
+      <mat-form-field appearance="outline"><mat-label>Client</mat-label>
+        <mat-select [formControl]="clientFilter"><mat-option [value]="null">Tous les clients</mat-option>
+          @for (client of clients(); track client.id) { <mat-option [value]="client.id">{{ client.prenomOuRaisonSociale }} {{ client.nom }}</mat-option> }
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field appearance="outline"><mat-label>Statut</mat-label>
+        <mat-select [formControl]="statusFilter"><mat-option value="">Tous les statuts</mat-option>
+          <mat-option value="Brouillon">Brouillon</mat-option><mat-option value="Validee">Validée</mat-option><mat-option value="Annulee">Annulée</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+    @if (loading()) { <div class="state"><mat-spinner diameter="40" /></div> }
+    @else if (orders().length === 0) { <div class="state empty-state"><mat-icon>receipt_long</mat-icon><p>Aucune commande trouvée.</p></div> }
+    @else { <div class="table-container"><table mat-table [dataSource]="orders()">
+      <ng-container matColumnDef="numero"><th mat-header-cell *matHeaderCellDef>Numéro</th><td mat-cell *matCellDef="let order"><a [routerLink]="['/orders', order.id]">{{ order.numero }}</a></td></ng-container>
+      <ng-container matColumnDef="client"><th mat-header-cell *matHeaderCellDef>Client</th><td mat-cell *matCellDef="let order">{{ order.clientNom }}</td></ng-container>
+      <ng-container matColumnDef="dateCommande"><th mat-header-cell *matHeaderCellDef>Date de commande</th><td mat-cell *matCellDef="let order">{{ order.dateCommande | date:'dd/MM/yyyy' }}</td></ng-container>
+      <ng-container matColumnDef="statut"><th mat-header-cell *matHeaderCellDef>Statut</th><td mat-cell *matCellDef="let order"><mat-chip [class]="statusClass(order.statut)">{{ order.statut === 'Validee' ? 'Validée' : order.statut === 'Annulee' ? 'Annulée' : 'Brouillon' }}</mat-chip></td></ng-container>
+      <ng-container matColumnDef="totalTTC"><th mat-header-cell *matHeaderCellDef>Total TTC</th><td mat-cell *matCellDef="let order">{{ order.totalTTC | currency:'EUR':'symbol':'1.2-2':'fr-FR' }}</td></ng-container>
+      <ng-container matColumnDef="actions"><th mat-header-cell *matHeaderCellDef>Actions</th><td mat-cell *matCellDef="let order" class="actions">
+        <a mat-icon-button [routerLink]="['/orders', order.id]" aria-label="Voir la commande"><mat-icon>visibility</mat-icon></a>
+        @if (order.statut === 'Brouillon') { <a mat-icon-button [routerLink]="['/orders', order.id, 'edit']" aria-label="Modifier"><mat-icon>edit</mat-icon></a><button mat-icon-button type="button" (click)="confirmDelete(order)" aria-label="Supprimer"><mat-icon>delete</mat-icon></button><button mat-stroked-button color="primary" type="button" (click)="confirmValidate(order)">Valider</button> }
+        @if (order.statut === 'Validee') { <button mat-stroked-button color="warn" type="button" (click)="confirmCancel(order)">Annuler</button> }
+      </td></ng-container>
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr><tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+    </table></div> }
+  </mat-card-content>
+</mat-card>
