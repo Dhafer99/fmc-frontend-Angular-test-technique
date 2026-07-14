@@ -1,0 +1,11 @@
+.page-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 24px; }
+h1 { margin: 0 0 4px; }
+.page-header p { margin: 0; color: var(--mat-sys-on-surface-variant); }
+.search-field { width: min(100%, 460px); }
+.table-container { overflow-x: auto; }
+table { width: 100%; }
+.actions { white-space: nowrap; }
+.state { min-height: 220px; display: grid; place-content: center; justify-items: center; gap: 12px; color: var(--mat-sys-on-surface-variant); }
+.state mat-icon { font-size: 42px; width: 42px; height: 42px; }
+.empty-state p { margin: 0; }
+@media (max-width: 700px) { .page-header { flex-direction: column; } }

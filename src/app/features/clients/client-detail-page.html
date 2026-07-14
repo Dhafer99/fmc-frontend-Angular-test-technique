@@ -1,0 +1,36 @@
+<div class="page-header">
+  <a mat-button routerLink="/clients"><mat-icon>arrow_back</mat-icon> Retour aux clients</a>
+</div>
+
+@if (loading()) {
+  <div class="state"><mat-spinner diameter="40" /></div>
+} @else if (client(); as currentClient) {
+  <div class="title-row">
+    <div>
+      <h1>{{ currentClient.prenomOuRaisonSociale }} {{ currentClient.nom }}</h1>
+      <p>Fiche client</p>
+    </div>
+    <div class="actions">
+      <a mat-stroked-button color="primary" [routerLink]="['/clients', currentClient.id, 'edit']">
+        <mat-icon>edit</mat-icon> Modifier
+      </a>
+      <button mat-stroked-button color="warn" type="button" (click)="confirmDelete()">
+        <mat-icon>delete</mat-icon> Supprimer
+      </button>
+    </div>
+  </div>
+
+  <mat-card>
+    <mat-card-content class="details-grid">
+      <div><span>Nom</span><strong>{{ currentClient.nom }}</strong></div>
+      <div><span>Prénom / raison sociale</span><strong>{{ currentClient.prenomOuRaisonSociale }}</strong></div>
+      <div><span>Identifiant</span><strong>#{{ currentClient.id }}</strong></div>
+      <div><span>Email</span><strong>{{ currentClient.email }}</strong></div>
+      <div><span>Téléphone</span><strong>{{ currentClient.telephone }}</strong></div>
+      <div class="full-width"><span>Adresse</span><strong>{{ currentClient.adresse }}</strong></div>
+      <div><span>Date de création</span><strong>{{ currentClient.dateCreation | date: 'dd/MM/yyyy à HH:mm' }}</strong></div>
+    </mat-card-content>
+  </mat-card>
+} @else {
+  <div class="state"><p>Client introuvable.</p><a mat-button routerLink="/clients">Retour aux clients</a></div>
+}

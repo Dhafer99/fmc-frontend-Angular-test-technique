@@ -3,7 +3,7 @@ import { authGuard } from './core/guards/auth-guard';
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'clients' },
-  { path: 'clients', canActivate: [authGuard], loadComponent: () => import('./features/clients/clients-page').then(m => m.ClientsPage) },
+  { path: 'clients', canActivate: [authGuard], loadChildren: () => import('./features/clients/clients.routes').then(m => m.CLIENTS_ROUTES) },
   { path: 'products', canActivate: [authGuard], loadComponent: () => import('./features/products/products-page').then(m => m.ProductsPage) },
   { path: 'orders', canActivate: [authGuard], loadComponent: () => import('./features/orders/orders-page').then(m => m.OrdersPage) },
   { path: 'login', loadComponent: () => import('./features/auth/login-page').then(m => m.LoginPage) },
