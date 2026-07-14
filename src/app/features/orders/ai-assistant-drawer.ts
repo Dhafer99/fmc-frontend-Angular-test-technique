@@ -19,6 +19,7 @@ import { OrderApi } from '../../core/services/order-api';
 type ConversationItem =
   | { kind: 'user'; message: string }
   | { kind: 'assistant'; proposal: DraftOrderProposal }
+  | { kind: 'insight'; answer: string }
   | { kind: 'error'; message: string };
 
 @Component({
@@ -47,6 +48,8 @@ export class AiAssistantDrawer {
 
   // Exemples cliquables (données de démo) pour guider la première demande.
   readonly suggestions = [
+    'Quel est mon meilleur client ?',
+    'Quels produits ont un stock faible ?',
     'Commande pour Amine Ben Salem : 3 claviers mécaniques et 2 souris sans fil',
     'Commande pour Claire Martin : 1 PC portable professionnel et 2 écrans 24 pouces',
     'Commande pour la société El Amal : 4 casques audio et 4 webcams Full HD',
@@ -63,8 +66,8 @@ export class AiAssistantDrawer {
     this.conversation.update(items => [...items, { kind: 'user', message }]);
     this.message.reset();
     this.loading.set(true);
-    this.aiApi.draftOrder(message).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
-      next: proposal => { this.conversation.update(items => [...items, { kind: 'assistant', proposal }]); this.loading.set(false); },
+    this.aiApi.ask(message).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
+      next: response => { this.conversation.update(items => [...items, response.intent === 'analyse' ? { kind: 'insight', answer: response.answer || 'Je n\'ai pas pu produire d\'analyse pour cette question.' } : { kind: 'assistant', proposal: response.proposal! }]); this.loading.set(false); },
       error: () => { this.conversation.update(items => [...items, { kind: 'error', message: 'L\'assistant est indisponible pour le moment.' }]); this.loading.set(false); }
     });
   }

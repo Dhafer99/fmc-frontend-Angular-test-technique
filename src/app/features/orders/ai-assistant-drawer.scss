@@ -12,6 +12,7 @@ h2 { margin: 0 0 4px; }
 .suggestion-chip:hover { background: var(--mat-sys-surface-container-high); border-color: var(--mat-sys-primary); }
 .user-bubble { align-self: flex-end; max-width: 85%; padding: 10px 12px; border-radius: 16px 16px 4px 16px; background: var(--mat-sys-primary); color: var(--mat-sys-on-primary); white-space: pre-wrap; }
 .assistant-bubble { padding: 10px 12px; border-radius: 4px 16px 16px 16px; background: var(--mat-sys-surface-container-high); }
+.insight-bubble { white-space: pre-line; }
 .proposal-card { font-size: 13px; }
 .proposal-card mat-card-content { display: flex; flex-direction: column; gap: 12px; }
 .client-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }

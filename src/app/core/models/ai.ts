@@ -8,6 +8,12 @@ export interface DraftOrderLine {
   stockDisponible: number;
 }
 
+export interface AiAssistantResponse {
+  intent: 'commande' | 'analyse';
+  proposal: DraftOrderProposal | null;
+  answer: string | null;
+}
+
 export interface DraftOrderProposal {
   clientId: number | null;
   clientNom: string | null;

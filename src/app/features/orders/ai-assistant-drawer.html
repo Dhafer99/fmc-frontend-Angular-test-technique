@@ -1,5 +1,5 @@
 <div class="drawer-header">
-  <div><h2>Assistant IA</h2><p>Décrivez la commande en français : client, produits, quantités…</p></div>
+  <div><h2>Assistant IA</h2><p>Décrivez une commande ou posez une question sur vos données.</p></div>
   <button mat-icon-button type="button" aria-label="Fermer" (click)="drawer?.close()"><mat-icon>close</mat-icon></button>
 </div>
 
@@ -21,6 +21,8 @@
       <div class="user-bubble">{{ item.message }}</div>
     } @else if (item.kind === 'error') {
       <div class="assistant-bubble">{{ item.message }}</div>
+    } @else if (item.kind === 'insight') {
+      <div class="assistant-bubble insight-bubble">{{ item.answer }}</div>
     } @else {
       <mat-card class="proposal-card">
         <mat-card-content>
