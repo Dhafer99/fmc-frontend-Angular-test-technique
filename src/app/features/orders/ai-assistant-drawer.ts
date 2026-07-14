@@ -45,6 +45,18 @@ export class AiAssistantDrawer {
   readonly loading = signal(false);
   readonly creating = signal(false);
 
+  // Exemples cliquables (données de démo) pour guider la première demande.
+  readonly suggestions = [
+    'Commande pour Amine Ben Salem : 3 claviers mécaniques et 2 souris sans fil',
+    'Commande pour Claire Martin : 1 PC portable professionnel et 2 écrans 24 pouces',
+    'Commande pour la société El Amal : 4 casques audio et 4 webcams Full HD',
+    'Commande pour Youssef Gharbi : 2 SSD 1 To et 3 câbles HDMI'
+  ];
+
+  applySuggestion(suggestion: string): void {
+    this.message.setValue(suggestion);
+  }
+
   send(): void {
     const message = this.message.value.trim();
     if (!message || this.loading()) return;

@@ -5,7 +5,16 @@
 
 <div class="conversation">
   @if (conversation().length === 0) {
-    <div class="empty-assistant"><mat-icon>smart_toy</mat-icon><p>Je peux préparer une proposition de commande à partir de votre description.</p></div>
+    <div class="empty-assistant">
+      <mat-icon>smart_toy</mat-icon>
+      <p>Je peux préparer une proposition de commande à partir de votre description.</p>
+      <div class="suggestions">
+        <span>Essayez par exemple :</span>
+        @for (suggestion of suggestions; track suggestion) {
+          <button type="button" class="suggestion-chip" (click)="applySuggestion(suggestion)">{{ suggestion }}</button>
+        }
+      </div>
+    </div>
   }
   @for (item of conversation(); track $index) {
     @if (item.kind === 'user') {
