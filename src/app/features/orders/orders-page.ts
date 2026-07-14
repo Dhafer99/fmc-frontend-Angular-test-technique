@@ -10,6 +10,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSelectModule } from '@angular/material/select';
+import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatTableModule } from '@angular/material/table';
 import { RouterLink } from '@angular/router';
@@ -19,12 +20,13 @@ import { OrderStatus, OrderSummary } from '../../core/models/order';
 import { ClientApi } from '../../core/services/client-api';
 import { OrderApi } from '../../core/services/order-api';
 import { ConfirmDialog } from '../../shared/confirm-dialog/confirm-dialog';
+import { AiAssistantDrawer } from './ai-assistant-drawer';
 
 @Component({
   standalone: true,
   imports: [CurrencyPipe, DatePipe, ReactiveFormsModule, RouterLink, MatButtonModule, MatCardModule,
     MatChipsModule, MatDialogModule, MatFormFieldModule, MatIconModule, MatProgressSpinnerModule,
-    MatSelectModule, MatSnackBarModule, MatTableModule],
+    MatSelectModule, MatSidenavModule, MatSnackBarModule, MatTableModule, AiAssistantDrawer],
   templateUrl: './orders-page.html',
   styleUrl: './orders-page.scss'
 })
