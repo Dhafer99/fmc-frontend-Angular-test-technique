@@ -1,0 +1,16 @@
+<mat-toolbar color="primary">
+  <span>Gestion Commerciale</span>
+</mat-toolbar>
+
+<mat-sidenav-container class="shell-container">
+  <mat-sidenav mode="side" opened>
+    <mat-nav-list>
+      <a mat-list-item routerLink="/clients" routerLinkActive="active-link">Clients</a>
+      <a mat-list-item routerLink="/products" routerLinkActive="active-link">Produits</a>
+      <a mat-list-item routerLink="/orders" routerLinkActive="active-link">Commandes</a>
+    </mat-nav-list>
+  </mat-sidenav>
+  <mat-sidenav-content class="shell-content">
+    <router-outlet />
+  </mat-sidenav-content>
+</mat-sidenav-container>

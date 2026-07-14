@@ -1,0 +1,9 @@
+:host { display: block; height: 100vh; }
+.shell-container { height: calc(100vh - 64px); }
+mat-sidenav { width: 220px; }
+.shell-content { padding: 24px; }
+.active-link { background: color-mix(in srgb, var(--mat-sys-primary) 12%, transparent); }
+@media (max-width: 700px) {
+  mat-sidenav { width: 180px; }
+  .shell-content { padding: 16px; }
+}
