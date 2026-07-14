@@ -20,7 +20,7 @@
     <mat-card-content class="details-grid">
       <div><span>Référence</span><strong>{{ currentProduct.reference }}</strong></div>
       <div><span>Nom</span><strong>{{ currentProduct.nom }}</strong></div>
-      <div><span>Prix unitaire HT</span><strong>{{ currentProduct.prixUnitaireHT | currency:'EUR':'symbol':'1.2-2':'fr-FR' }}</strong></div>
+      <div><span>Prix unitaire HT</span><strong>{{ currentProduct.prixUnitaireHT | currency:'TND':'DT':'1.2-2':'fr-FR' }}</strong></div>
       <div><span>Quantité en stock</span><strong>{{ currentProduct.quantiteStock }}</strong></div>
       <div class="full-width"><span>Description</span><strong>{{ currentProduct.description || '—' }}</strong></div>
       <div><span>Date de création</span><strong>{{ currentProduct.dateCreation | date:'dd/MM/yyyy à HH:mm' }}</strong></div>
