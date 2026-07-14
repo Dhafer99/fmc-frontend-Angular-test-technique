@@ -7,3 +7,10 @@ mat-sidenav { width: 220px; }
   mat-sidenav { width: 180px; }
   .shell-content { padding: 16px; }
 }
+.toolbar-spacer {
+  flex: 1 1 auto;
+}
+
+.username {
+  margin-right: 1rem;
+}

@@ -1,0 +1,23 @@
+.login-page {
+  display: grid;
+  min-height: calc(100vh - 64px);
+  place-items: center;
+  padding: 2rem;
+}
+
+mat-card {
+  width: min(100%, 28rem);
+}
+
+form {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.login-error {
+  border-radius: 4px;
+  background: #ffebee;
+  color: #b71c1c;
+  padding: 0.75rem 1rem;
+}
