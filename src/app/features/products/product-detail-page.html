@@ -1,0 +1,31 @@
+<div class="page-header">
+  <a mat-button routerLink="/products"><mat-icon>arrow_back</mat-icon> Retour aux produits</a>
+</div>
+
+@if (loading()) {
+  <div class="state"><mat-spinner diameter="40" /></div>
+} @else if (product(); as currentProduct) {
+  <div class="title-row">
+    <div>
+      <h1>{{ currentProduct.nom }}</h1>
+      <p>{{ currentProduct.reference }}</p>
+    </div>
+    <div class="actions">
+      <a mat-stroked-button color="primary" [routerLink]="['/products', currentProduct.id, 'edit']"><mat-icon>edit</mat-icon> Modifier</a>
+      <button mat-stroked-button color="warn" type="button" (click)="confirmDelete()"><mat-icon>delete</mat-icon> Supprimer</button>
+    </div>
+  </div>
+
+  <mat-card>
+    <mat-card-content class="details-grid">
+      <div><span>Référence</span><strong>{{ currentProduct.reference }}</strong></div>
+      <div><span>Nom</span><strong>{{ currentProduct.nom }}</strong></div>
+      <div><span>Prix unitaire HT</span><strong>{{ currentProduct.prixUnitaireHT | currency:'EUR':'symbol':'1.2-2':'fr-FR' }}</strong></div>
+      <div><span>Quantité en stock</span><strong>{{ currentProduct.quantiteStock }}</strong></div>
+      <div class="full-width"><span>Description</span><strong>{{ currentProduct.description || '—' }}</strong></div>
+      <div><span>Date de création</span><strong>{{ currentProduct.dateCreation | date:'dd/MM/yyyy à HH:mm' }}</strong></div>
+    </mat-card-content>
+  </mat-card>
+} @else {
+  <div class="state"><p>Produit introuvable.</p><a mat-button routerLink="/products">Retour aux produits</a></div>
+}
