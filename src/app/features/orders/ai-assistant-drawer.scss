@@ -1,8 +1,8 @@
-:host { display: flex; flex-direction: column; height: 100%; box-sizing: border-box; padding: 20px 20px 0; }
+:host { display: flex; flex-direction: column; height: 100%; box-sizing: border-box; padding: 20px 20px 0; color:var(--app-ink); background:#fff; }
 .drawer-header { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; margin-bottom: 16px; }
 h2 { margin: 0 0 4px; }
 .drawer-header p { margin: 0; color: var(--mat-sys-on-surface-variant); font-size: 13px; line-height: 1.4; }
-.conversation { flex: 1; display: flex; flex-direction: column; gap: 12px; overflow: auto; padding-bottom: 12px; }
+.conversation { flex: 1; display: flex; flex-direction: column; gap: 12px; overflow: auto; padding-bottom: 12px; background:#fff; }
 .empty-assistant { text-align: center; color: var(--mat-sys-on-surface-variant); padding: 32px 8px; }
 .empty-assistant mat-icon { font-size: 40px; width: 40px; height: 40px; }
 .empty-assistant p { line-height: 1.5; }
@@ -35,7 +35,7 @@ td small.stock-hint { color: #8a4b00; font-weight: 600; }
 .empty-proposal { margin: 0; color: var(--mat-sys-on-surface-variant); }
 .notes { margin: 0; color: var(--mat-sys-on-surface-variant); font-style: italic; font-size: 12px; }
 .loading { display: flex; align-items: center; gap: 8px; color: var(--mat-sys-on-surface-variant); }
-.composer { padding: 12px 0 16px; background: var(--mat-sys-surface); border-top: 1px solid var(--mat-sys-outline-variant); }
+.composer { padding: 12px 0 16px; background:#fff; border-top: 1px solid var(--app-border); }
 .composer mat-form-field { width: 100%; }
 .composer button { width: 100%; }
 .composer small { display: block; margin-top: 7px; color: var(--mat-sys-on-surface-variant); font-size: 11px; }

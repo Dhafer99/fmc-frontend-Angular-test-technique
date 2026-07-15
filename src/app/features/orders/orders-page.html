@@ -1,12 +1,6 @@
-<mat-sidenav-container class="orders-drawer-container" [hasBackdrop]="true">
-<mat-sidenav #assistantDrawer class="assistant-drawer" mode="over" position="end" [fixedInViewport]="true" autoFocus="false">
-  <app-ai-assistant-drawer [drawer]="assistantDrawer" />
-</mat-sidenav>
-<mat-sidenav-content>
 <div class="page-header">
   <div><h1>Commandes</h1><p>Suivez les commandes et leur impact sur le stock.</p></div>
   <div class="header-actions">
-    <button mat-stroked-button color="primary" type="button" (click)="assistantDrawer.open()"><mat-icon>auto_awesome</mat-icon> Assistant IA</button>
     <a mat-flat-button color="primary" routerLink="/orders/new"><mat-icon>add</mat-icon> Nouvelle commande</a>
   </div>
 </div>
@@ -42,5 +36,3 @@
     </table></div> }
   </mat-card-content>
 </mat-card>
-</mat-sidenav-content>
-</mat-sidenav-container>

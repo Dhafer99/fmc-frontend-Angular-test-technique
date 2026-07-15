@@ -1,39 +1,69 @@
-
-// Include theming for Angular Material with `mat.theme()`.
-// This Sass mixin will define CSS variables that are used for styling Angular Material
-// components according to the Material 3 design spec.
-// Learn more about theming and how to use it for your application's
-// custom components at https://material.angular.dev/guide/theming
 @use '@angular/material' as mat;
+
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap');
 
 html {
   @include mat.theme((
-    color: (
-      primary: mat.$azure-palette,
-      tertiary: mat.$blue-palette,
-    ),
-    typography: Roboto,
+    color: (primary: mat.$green-palette, tertiary: mat.$spring-green-palette),
+    typography: Manrope,
     density: 0,
   ));
+
+  --app-primary: #087f5b;
+  --app-primary-strong: #056044;
+  --app-primary-soft: #e5f5ee;
+  --app-accent: #b7e46c;
+  --app-ink: #17352d;
+  --app-muted: #617a72;
+  --app-background: #f4f8f6;
+  --app-border: #dcebe4;
+  --app-shadow: 0 18px 45px rgba(25, 79, 59, 0.08);
 }
 
 body {
-  // Default the application to a light color theme. This can be changed to
-  // `dark` to enable the dark color theme, or to `light dark` to defer to the
-  // user's system settings.
   color-scheme: light;
-
-  // Set a default background, font and text colors for the application using
-  // Angular Material's system-level CSS variables. Learn more about these
-  // variables at https://material.angular.dev/guide/system-variables
-  background-color: var(--mat-sys-surface);
-  color: var(--mat-sys-on-surface);
-  font: var(--mat-sys-body-medium);
-
-  // Reset the user agent margin.
   margin: 0;
+  min-height: 100%;
+  background: var(--app-background);
+  color: var(--app-ink);
+  font-family: 'Manrope', sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
 }
-/* You can add global styles to this file, and also import other style files */
 
 html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+*, *::before, *::after { box-sizing: border-box; }
+button, a, input, select, textarea { font: inherit; }
+
+.mat-mdc-card {
+  border: 1px solid var(--app-border);
+  border-radius: 20px !important;
+  box-shadow: var(--app-shadow) !important;
+  background: rgba(255, 255, 255, 0.92) !important;
+}
+.mat-mdc-unelevated-button.mat-primary,
+.mat-mdc-raised-button.mat-primary { --mdc-filled-button-container-color: var(--app-primary); --mdc-filled-button-label-text-color: #fff; }
+.mat-mdc-outlined-button.mat-primary,
+.mat-mdc-text-button.mat-primary { --mdc-text-button-label-text-color: var(--app-primary); }
+.mat-mdc-form-field { --mdc-outlined-text-field-outline-color: var(--app-border); }
+.mat-mdc-form-field.mat-focused { --mdc-outlined-text-field-focus-outline-color: var(--app-primary); }
+
+.page-header { position: relative; display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; margin-bottom: 28px; }
+.page-header::before { content: ''; position: absolute; inset: -24px auto auto -24px; width: 92px; height: 5px; border-radius: 99px; background: linear-gradient(90deg, var(--app-primary), var(--app-accent)); }
+.page-header h1 { color: var(--app-ink); font-size: clamp(1.65rem, 2.8vw, 2.35rem); letter-spacing: -0.055em; }
+.page-header p { color: var(--app-muted); font-size: 0.95rem; }
+.page-header .mat-mdc-button-base { min-height: 44px; border-radius: 12px; }
+
+table.mat-mdc-table { background: transparent; }
+table.mat-mdc-table .mat-mdc-header-row { background: #f6faf8; }
+table.mat-mdc-table .mat-mdc-header-cell { color: var(--app-muted); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+table.mat-mdc-table .mat-mdc-cell { color: var(--app-ink); border-bottom-color: #edf3f0; }
+table.mat-mdc-table .mat-mdc-row { transition: background-color 180ms ease; }
+table.mat-mdc-table .mat-mdc-row:hover { background: var(--app-primary-soft); }
+.state { color: var(--app-muted) !important; }
+.state mat-icon { color: var(--app-primary); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}

@@ -28,6 +28,11 @@ export class LoginPage {
   readonly errorMessage = signal<string | null>(null);
   readonly submitting = signal(false);
 
+  useDemoCredentials(): void {
+    this.form.setValue({ username: 'admin', password: 'admin1234' });
+    this.errorMessage.set(null);
+  }
+
   submit(): void {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
@@ -39,8 +44,8 @@ export class LoginPage {
     const { username, password } = this.form.getRawValue();
     this.auth.login(username, password).pipe(finalize(() => this.submitting.set(false))).subscribe({
       next: () => {
-        const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl') || '/clients';
-        void this.router.navigateByUrl(returnUrl);
+        const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl') || '/dashboard';
+        void this.router.navigateByUrl(returnUrl, { replaceUrl: true });
       },
       error: (error: HttpErrorResponse) => {
         const problem = error.error as { detail?: string; title?: string } | undefined;
