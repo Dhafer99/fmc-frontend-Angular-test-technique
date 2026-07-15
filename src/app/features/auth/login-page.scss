@@ -14,16 +14,31 @@
   width: min(100%, 65rem);
 }
 
-.login-logo {
-  display: block;
+.login-brand {
   grid-column: 2;
   grid-row: 1;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+}
+
+.login-logo {
+  display: block;
   width: clamp(320px, 34vw, 460px);
   max-width: 100%;
   height: auto;
   margin: 0;
   object-fit: contain;
   filter: drop-shadow(0 16px 28px rgba(5, 96, 68, .1));
+}
+
+.login-tagline {
+  margin: 0;
+  max-width: 30rem;
+  text-align: center;
+  color: var(--app-muted);
+  font-size: .9rem;
+  line-height: 1.55;
 }
 
 mat-card {
@@ -58,9 +73,12 @@ form button[type='submit'] { min-height: 48px; border-radius: 12px; font-weight:
     width: min(100%, 32rem);
   }
 
-  .login-logo {
+  .login-brand {
     grid-column: 1;
     grid-row: 1;
+  }
+
+  .login-logo {
     width: clamp(220px, 68vw, 320px);
     margin: 0 auto;
   }
