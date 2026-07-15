@@ -1,0 +1,101 @@
+<section class="dashboard-page" aria-labelledby="dashboard-title">
+  <header class="dashboard-hero">
+    <div class="hero-copy">
+      <span class="eyebrow"><span class="live-dot"></span> Vue d'ensemble</span>
+      <h1 id="dashboard-title">Bonjour, {{ username }}</h1>
+      <p>Votre activité commerciale, vos commandes et vos stocks réunis en un coup d'œil.</p>
+      <div class="hero-actions">
+        <a mat-flat-button color="primary" routerLink="/orders/new"><mat-icon>add</mat-icon> Nouvelle commande</a>
+        <a mat-stroked-button color="primary" routerLink="/orders"><mat-icon>receipt_long</mat-icon> Voir les commandes</a>
+      </div>
+    </div>
+    <div class="hero-revenue" aria-label="Chiffre d'affaires validé">
+      <span>Chiffre d'affaires validé</span>
+      <strong>{{ revenue() | currency:'TND':'DT':'1.2-2':'fr-FR' }}</strong>
+      <small><mat-icon>verified</mat-icon> Calculé sur {{ validatedOrders().length }} commande(s) validée(s)</small>
+    </div>
+  </header>
+
+  @if (loading()) {
+    <div class="kpi-grid" aria-label="Chargement des indicateurs">
+      @for (item of [1, 2, 3, 4]; track item) { <div class="skeleton-card"><span></span><strong></strong><small></small></div> }
+    </div>
+  } @else {
+    <div class="kpi-grid">
+      <article class="kpi-card">
+        <div class="kpi-icon clients"><mat-icon>groups</mat-icon></div>
+        <div><span>Clients actifs</span><strong>{{ clients().length }}</strong><small>Portefeuille total</small></div>
+        <a routerLink="/clients" aria-label="Voir les clients"><mat-icon>arrow_outward</mat-icon></a>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-icon orders"><mat-icon>receipt_long</mat-icon></div>
+        <div><span>Commandes</span><strong>{{ orders().length }}</strong><small>{{ draftCount() }} à finaliser</small></div>
+        <a routerLink="/orders" aria-label="Voir les commandes"><mat-icon>arrow_outward</mat-icon></a>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-icon products"><mat-icon>inventory_2</mat-icon></div>
+        <div><span>Produits</span><strong>{{ products().length }}</strong><small>{{ stockHealth() }} % de stock sain</small></div>
+        <a routerLink="/products" aria-label="Voir les produits"><mat-icon>arrow_outward</mat-icon></a>
+      </article>
+      <article class="kpi-card featured">
+        <div class="kpi-icon average"><mat-icon>monitoring</mat-icon></div>
+        <div><span>Panier moyen</span><strong>{{ averageOrder() | currency:'TND':'DT':'1.0-0':'fr-FR' }}</strong><small>Commandes validées</small></div>
+      </article>
+    </div>
+
+    <div class="dashboard-grid">
+      <mat-card class="activity-card">
+        <div class="card-heading">
+          <div><span class="section-kicker">Activité récente</span><h2>Dernières commandes</h2></div>
+          <a mat-button color="primary" routerLink="/orders">Tout voir <mat-icon>arrow_forward</mat-icon></a>
+        </div>
+        @if (recentOrders().length === 0) {
+          <div class="empty-panel"><mat-icon>receipt_long</mat-icon><p>Aucune commande pour le moment.</p></div>
+        } @else {
+          <div class="order-list">
+            @for (order of recentOrders(); track order.id) {
+              <a class="order-row" [routerLink]="['/orders', order.id]">
+                <span class="order-symbol"><mat-icon>description</mat-icon></span>
+                <span class="order-main"><strong>{{ order.numero }}</strong><small>{{ order.clientNom }}</small></span>
+                <span class="status-pill" [class]="order.statut.toLowerCase()">{{ statusLabel(order.statut) }}</span>
+                <span class="order-total"><strong>{{ order.totalTTC | currency:'TND':'DT':'1.2-2':'fr-FR' }}</strong><small>{{ order.dateCommande | date:'dd MMM yyyy':'':'fr-FR' }}</small></span>
+              </a>
+            }
+          </div>
+        }
+      </mat-card>
+
+      <mat-card class="status-card">
+        <div class="card-heading"><div><span class="section-kicker">Pipeline</span><h2>État des commandes</h2></div></div>
+        <div class="status-total"><strong>{{ orders().length }}</strong><span>commandes au total</span></div>
+        <div class="status-bars">
+          @for (metric of statusMetrics(); track metric.label) {
+            <div class="status-metric">
+              <div><span>{{ metric.label }}</span><strong>{{ metric.count }} · {{ metric.percentage }} %</strong></div>
+              <div class="bar-track"><span [class]="metric.className" [style.width.%]="metric.percentage"></span></div>
+            </div>
+          }
+        </div>
+      </mat-card>
+
+      <mat-card class="stock-card">
+        <div class="card-heading">
+          <div><span class="section-kicker">Inventaire</span><h2>Attention stock</h2></div>
+          <a mat-button color="primary" routerLink="/products">Catalogue <mat-icon>arrow_forward</mat-icon></a>
+        </div>
+        @if (lowStockProducts().length === 0) {
+          <div class="stock-ok"><mat-icon>check_circle</mat-icon><div><strong>Tout est sous contrôle</strong><span>Aucun produit sous le seuil de 10 unités.</span></div></div>
+        } @else {
+          <div class="stock-list">
+            @for (product of lowStockProducts().slice(0, 4); track product.id) {
+              <a [routerLink]="['/products', product.id]">
+                <span class="stock-product"><strong>{{ product.nom }}</strong><small>{{ product.reference }}</small></span>
+                <span class="stock-level" [class.critical]="product.quantiteStock < 5">{{ product.quantiteStock }} unité(s)</span>
+              </a>
+            }
+          </div>
+        }
+      </mat-card>
+    </div>
+  }
+</section>

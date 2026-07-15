@@ -1,0 +1,46 @@
+<a class="skip-link" href="#main-content">Aller au contenu principal</a>
+@if (auth.isAuthenticated()) {
+<mat-toolbar class="app-toolbar">
+  @if (auth.isAuthenticated() && mobile()) {
+    <button class="menu-button" mat-icon-button type="button" (click)="navigation.toggle()" aria-label="Ouvrir le menu principal">
+      <mat-icon>menu</mat-icon>
+    </button>
+  }
+  <div class="brand-lockup">
+    <img class="navbar-logo" src="/Corporate%20Minimalist%20Logo.png" alt="FMC Digital" />
+  </div>
+  <span class="toolbar-spacer"></span>
+  @if (auth.isAuthenticated()) {
+    <button class="assistant-nav-button" mat-flat-button type="button" (click)="assistantDrawer.open()">
+      <mat-icon>auto_awesome</mat-icon>
+      <span>Assistant IA</span>
+    </button>
+    <span class="toolbar-status"><span class="status-dot"></span> En ligne</span>
+    <span class="username">{{ auth.getUsername() }}</span>
+    <button class="logout-button" mat-button type="button" (click)="logout()">
+      <mat-icon>logout</mat-icon>
+      Déconnexion
+    </button>
+  }
+</mat-toolbar>
+}
+
+<mat-sidenav-container class="shell-container" [class.login-shell]="!auth.isAuthenticated()">
+  <mat-sidenav #navigation [mode]="mobile() ? 'over' : 'side'" [opened]="auth.isAuthenticated() && !mobile()" [fixedInViewport]="mobile()" [fixedTopGap]="68">
+    @if (auth.isAuthenticated()) {
+      <mat-nav-list>
+        <div class="nav-section-label">Espace de travail</div>
+        <a mat-list-item routerLink="/dashboard" routerLinkActive="active-link" (click)="mobile() && navigation.close()"><mat-icon matListItemIcon>space_dashboard</mat-icon><span matListItemTitle>Tableau de bord</span></a>
+        <a mat-list-item routerLink="/clients" routerLinkActive="active-link" (click)="mobile() && navigation.close()"><mat-icon matListItemIcon>groups</mat-icon><span matListItemTitle>Clients</span></a>
+        <a mat-list-item routerLink="/products" routerLinkActive="active-link" (click)="mobile() && navigation.close()"><mat-icon matListItemIcon>inventory_2</mat-icon><span matListItemTitle>Produits</span></a>
+        <a mat-list-item routerLink="/orders" routerLinkActive="active-link" (click)="mobile() && navigation.close()"><mat-icon matListItemIcon>receipt_long</mat-icon><span matListItemTitle>Commandes</span></a>
+      </mat-nav-list>
+    }
+  </mat-sidenav>
+  <mat-sidenav #assistantDrawer class="global-assistant-drawer" mode="over" position="end" [fixedInViewport]="true" [fixedTopGap]="mobile() ? 68 : 76" autoFocus="false">
+    <app-ai-assistant-drawer [drawer]="assistantDrawer" />
+  </mat-sidenav>
+  <mat-sidenav-content id="main-content" class="shell-content">
+    <router-outlet />
+  </mat-sidenav-content>
+</mat-sidenav-container>

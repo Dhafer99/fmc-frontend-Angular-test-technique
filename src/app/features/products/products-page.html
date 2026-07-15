@@ -1,0 +1,64 @@
+<div class="page-header">
+  <div>
+    <h1>Produits</h1>
+    <p>Gérez votre catalogue et vos stocks.</p>
+  </div>
+  <a mat-flat-button color="primary" routerLink="/products/new">
+    <mat-icon>add</mat-icon>
+    Nouveau produit
+  </a>
+</div>
+
+<mat-card>
+  <mat-card-content>
+    <mat-form-field appearance="outline" class="search-field">
+      <mat-label>Rechercher un produit</mat-label>
+      <input matInput [formControl]="search" placeholder="Référence ou nom..." />
+      <mat-icon matSuffix>search</mat-icon>
+    </mat-form-field>
+
+    @if (loading()) {
+      <div class="state"><mat-spinner diameter="40" /></div>
+    } @else if (products().length === 0) {
+      <div class="state empty-state">
+        <mat-icon>inventory_2</mat-icon>
+        <p>Aucun produit trouvé.</p>
+      </div>
+    } @else {
+      <div class="table-container">
+        <table mat-table [dataSource]="products()">
+          <ng-container matColumnDef="reference">
+            <th mat-header-cell *matHeaderCellDef>Référence</th>
+            <td mat-cell *matCellDef="let product"><strong>{{ product.reference }}</strong></td>
+          </ng-container>
+          <ng-container matColumnDef="nom">
+            <th mat-header-cell *matHeaderCellDef>Nom</th>
+            <td mat-cell *matCellDef="let product">{{ product.nom }}</td>
+          </ng-container>
+          <ng-container matColumnDef="prixUnitaireHT">
+            <th mat-header-cell *matHeaderCellDef>Prix unitaire HT</th>
+            <td mat-cell *matCellDef="let product">{{ product.prixUnitaireHT | currency:'TND':'DT':'1.2-2':'fr-FR' }}</td>
+          </ng-container>
+          <ng-container matColumnDef="quantiteStock">
+            <th mat-header-cell *matHeaderCellDef>Quantité en stock</th>
+            <td mat-cell *matCellDef="let product"><span class="stock" [class.low-stock]="product.quantiteStock < 5">{{ product.quantiteStock }}</span></td>
+          </ng-container>
+          <ng-container matColumnDef="dateCreation">
+            <th mat-header-cell *matHeaderCellDef>Date de création</th>
+            <td mat-cell *matCellDef="let product">{{ product.dateCreation | date:'dd/MM/yyyy' }}</td>
+          </ng-container>
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef>Actions</th>
+            <td mat-cell *matCellDef="let product" class="actions">
+              <a mat-icon-button [routerLink]="['/products', product.id]" aria-label="Voir le produit"><mat-icon>visibility</mat-icon></a>
+              <a mat-icon-button [routerLink]="['/products', product.id, 'edit']" aria-label="Modifier le produit"><mat-icon>edit</mat-icon></a>
+              <button mat-icon-button type="button" (click)="confirmDelete(product)" aria-label="Supprimer le produit"><mat-icon>delete</mat-icon></button>
+            </td>
+          </ng-container>
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+        </table>
+      </div>
+    }
+  </mat-card-content>
+</mat-card>

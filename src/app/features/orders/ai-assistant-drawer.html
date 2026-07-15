@@ -1,0 +1,62 @@
+<div class="drawer-header">
+  <div><h2>Assistant IA</h2><p>Décrivez une commande ou posez une question sur vos données.</p></div>
+  <button mat-icon-button type="button" aria-label="Fermer" (click)="drawer?.close()"><mat-icon>close</mat-icon></button>
+</div>
+
+<div class="conversation">
+  @if (conversation().length === 0) {
+    <div class="empty-assistant">
+      <mat-icon>smart_toy</mat-icon>
+      <p>Je peux préparer une proposition de commande à partir de votre description.</p>
+      <div class="suggestions">
+        <span>Essayez par exemple :</span>
+        @for (suggestion of suggestions; track suggestion) {
+          <button type="button" class="suggestion-chip" (click)="applySuggestion(suggestion)">{{ suggestion }}</button>
+        }
+      </div>
+    </div>
+  }
+  @for (item of conversation(); track $index) {
+    @if (item.kind === 'user') {
+      <div class="user-bubble">{{ item.message }}</div>
+    } @else if (item.kind === 'error') {
+      <div class="assistant-bubble">{{ item.message }}</div>
+    } @else if (item.kind === 'insight') {
+      <div class="assistant-bubble insight-bubble">{{ item.answer }}</div>
+    } @else {
+      <mat-card class="proposal-card">
+        <mat-card-content>
+          @if (item.proposal.clientId !== null) {
+            <div class="client-row"><span>Client</span><mat-chip>{{ item.proposal.clientNom }}</mat-chip></div>
+          } @else {
+            <div class="client-warning"><mat-icon>warning</mat-icon> Client non identifié : {{ item.proposal.clientGuess || 'à préciser' }}</div>
+          }
+
+          @if (item.proposal.lines.length > 0) {
+            <div class="line-table-wrap"><table class="line-table"><thead><tr><th>Produit</th><th>Qté</th><th>PU</th><th>Total</th></tr></thead><tbody>
+              @for (line of item.proposal.lines; track line.productId) {
+                <tr><td><strong>{{ line.productReference }}</strong><small>{{ line.productNom }}</small>@if (line.stockDisponible < line.quantite) { <small class="stock-hint">Stock disponible : {{ line.stockDisponible }}</small> }</td><td>{{ line.quantite }}</td><td>{{ line.prixUnitaire | currency:'TND':'DT':'1.2-2':'fr-FR' }}</td><td>{{ line.totalLigne | currency:'TND':'DT':'1.2-2':'fr-FR' }}</td></tr>
+              }
+            </tbody></table></div>
+            <div class="totals"><span>Total HT <strong>{{ item.proposal.totalHT | currency:'TND':'DT':'1.2-2':'fr-FR' }}</strong></span><span>Total TTC <strong>{{ item.proposal.totalTTC | currency:'TND':'DT':'1.2-2':'fr-FR' }}</strong></span></div>
+          } @else { <p class="empty-proposal">Aucun produit reconnu dans cette demande.</p> }
+
+          @if (item.proposal.warnings.length > 0) { <div class="warnings">@for (warning of item.proposal.warnings; track warning) { <div><mat-icon>warning</mat-icon><span>{{ warning }}</span></div> }</div> }
+          @if (item.proposal.notes) { <p class="notes">{{ item.proposal.notes }}</p> }
+          @if (item.proposal.lines.length > 0) { <button mat-flat-button color="primary" type="button" [disabled]="!canCreate(item.proposal) || creating()" (click)="createDraft(item.proposal)"><mat-icon>add_task</mat-icon> Créer en brouillon</button> }
+        </mat-card-content>
+      </mat-card>
+    }
+  }
+  @if (loading()) { <div class="loading"><mat-spinner diameter="28" /><span>Préparation de la proposition…</span></div> }
+</div>
+
+<div class="composer">
+  <mat-form-field appearance="outline">
+    <mat-label>Votre demande</mat-label>
+    <textarea matInput rows="3" maxlength="1000" [formControl]="message" (keydown)="handleKeydown($event)" placeholder="Ex. commande pour Amine : 3 claviers"></textarea>
+    <mat-hint align="end">{{ message.value.length }}/1000</mat-hint>
+  </mat-form-field>
+  <button mat-flat-button color="primary" type="button" [disabled]="loading() || !message.value.trim()" (click)="send()"><mat-icon>send</mat-icon> Envoyer</button>
+  <small>Entrée pour envoyer · Maj + Entrée pour une nouvelle ligne</small>
+</div>
