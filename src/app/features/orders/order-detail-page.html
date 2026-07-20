@@ -1,10 +1,71 @@
-<div class="page-header"><a mat-button routerLink="/orders"><mat-icon>arrow_back</mat-icon> Retour aux commandes</a></div>
+<div class="page-header"><a mat-button routerLink="/orders"><mat-icon>arrow_back</mat-icon> Retour aux commandes</a>
+</div>
 @if (loading()) { <div class="state"><mat-spinner diameter="40" /></div> } @else if (order(); as currentOrder) {
-  <div class="title-row"><div><h1>{{ currentOrder.numero }}</h1><p>{{ currentOrder.clientNom }} · {{ currentOrder.dateCommande | date:'dd/MM/yyyy' }}</p></div><div class="actions">
-    @if (currentOrder.statut === 'Brouillon') { <a mat-stroked-button color="primary" [routerLink]="['/orders', currentOrder.id, 'edit']"><mat-icon>edit</mat-icon> Modifier</a><button mat-stroked-button color="warn" type="button" (click)="confirmDelete()"><mat-icon>delete</mat-icon> Supprimer</button><button mat-flat-button color="primary" type="button" (click)="confirmValidate()">Valider</button> }
-    @if (currentOrder.statut === 'Validee') { <button mat-stroked-button color="warn" type="button" (click)="confirmCancel()"><mat-icon>cancel</mat-icon> Annuler</button> }
-  </div></div>
-  <mat-card><mat-card-content class="summary"><div><span>Numéro</span><strong>{{ currentOrder.numero }}</strong></div><div><span>Client</span><strong>{{ currentOrder.clientNom }}</strong></div><div><span>Date de commande</span><strong>{{ currentOrder.dateCommande | date:'dd/MM/yyyy' }}</strong></div><div><span>Statut</span><mat-chip [class]="statusClass(currentOrder.statut)">{{ currentOrder.statut === 'Validee' ? 'Validée' : currentOrder.statut === 'Annulee' ? 'Annulée' : 'Brouillon' }}</mat-chip></div><div><span>Total HT</span><strong>{{ currentOrder.totalHT | currency:'TND':'DT':'1.2-2':'fr-FR' }}</strong></div><div><span>Total TTC</span><strong>{{ currentOrder.totalTTC | currency:'TND':'DT':'1.2-2':'fr-FR' }}</strong></div></mat-card-content></mat-card>
-  <mat-card class="lines-card"><mat-card-header><mat-card-title>Lignes de commande</mat-card-title></mat-card-header><mat-card-content><div class="table-container"><table mat-table [dataSource]="currentOrder.lines"><ng-container matColumnDef="produit"><th mat-header-cell *matHeaderCellDef>Produit</th><td mat-cell *matCellDef="let line"><strong>{{ line.productReference }}</strong> — {{ line.productNom }}</td></ng-container><ng-container matColumnDef="quantite"><th mat-header-cell *matHeaderCellDef>Quantité</th><td mat-cell *matCellDef="let line">{{ line.quantite }}</td></ng-container><ng-container matColumnDef="prixUnitaire"><th mat-header-cell *matHeaderCellDef>Prix unitaire HT</th><td mat-cell *matCellDef="let line">{{ line.prixUnitaire | currency:'TND':'DT':'1.2-2':'fr-FR' }}</td></ng-container><ng-container matColumnDef="totalLigne"><th mat-header-cell *matHeaderCellDef>Total ligne</th><td mat-cell *matCellDef="let line">{{ line.totalLigne | currency:'TND':'DT':'1.2-2':'fr-FR' }}</td></ng-container><tr mat-header-row *matHeaderRowDef="displayedColumns"></tr><tr mat-row *matRowDef="let row; columns: displayedColumns"></tr></table></div></mat-card-content></mat-card>
-  @if (currentOrder.statut === 'Annulee') { <p class="notice"><mat-icon>info</mat-icon> Cette commande est annulée et ne peut plus être modifiée.</p> }
-} @else { <div class="state"><p>Commande introuvable.</p><a mat-button routerLink="/orders">Retour aux commandes</a></div> }
+<div class="title-row">
+  <div>
+    <h1>{{ currentOrder.numero }}</h1>
+    <p>{{ currentOrder.clientNom }} · {{ currentOrder.dateCommande | date:'dd/MM/yyyy' }}</p>
+  </div>
+  <div class="actions">
+    @if (currentOrder.statut === 'Brouillon') { <a mat-stroked-button color="primary"
+      [routerLink]="['/orders', currentOrder.id, 'edit']"><mat-icon>edit</mat-icon> Modifier</a><button
+      mat-stroked-button color="warn" type="button" (click)="confirmDelete()"><mat-icon>delete</mat-icon>
+      Supprimer</button><button mat-flat-button color="primary" type="button"
+      (click)="confirmValidate()">Valider</button> }
+    @if (currentOrder.statut === 'Validee') { <button mat-stroked-button color="warn" type="button"
+      (click)="confirmCancel()"><mat-icon>cancel</mat-icon> Annuler</button> }
+  </div>
+</div>
+<mat-card><mat-card-content class="summary">
+    <div><span>Numéro</span><strong>{{ currentOrder.numero }}</strong></div>
+    <div><span>Client</span><strong>{{ currentOrder.clientNom }}</strong></div>
+    <div><span>Date</span><strong>{{ currentOrder.dateCommande | date:'dd/MM/yyyy' }}</strong></div>
+    <div><span>Statut</span><mat-chip [class]="statusClass(currentOrder.statut)">{{ currentOrder.statut }}</mat-chip>
+    </div>
+    <div><span>Total HT</span><strong>{{ currentOrder.totalHT | currency:'TND':'DT':'1.2-2':'fr-FR' }}</strong></div>
+    <div><span>Total TTC</span><strong>{{ currentOrder.totalTTC | currency:'TND':'DT':'1.2-2':'fr-FR' }}</strong></div>
+  </mat-card-content></mat-card>
+<mat-card class="lines-card"><mat-card-header><mat-card-title>Lignes de
+      commande</mat-card-title></mat-card-header><mat-card-content>
+    <div class="table-container">
+      <table mat-table [dataSource]="currentOrder.lines">
+        <ng-container matColumnDef="produit">
+          <th mat-header-cell *matHeaderCellDef>Produit</th>
+          <td mat-cell *matCellDef="let line"><strong>{{ line.productReference }}</strong> — {{ line.productNom }}</td>
+        </ng-container>
+        <ng-container matColumnDef="quantite">
+          <th mat-header-cell *matHeaderCellDef>Quantité</th>
+          <td mat-cell *matCellDef="let line">{{ line.quantite }}</td>
+        </ng-container>
+        <ng-container matColumnDef="prixUnitaire">
+          <th mat-header-cell *matHeaderCellDef>Prix unitaire HT</th>
+          <td mat-cell *matCellDef="let line">{{ line.prixUnitaire | currency:'TND':'DT':'1.2-2':'fr-FR' }}</td>
+        </ng-container>
+        <ng-container matColumnDef="remises">
+          <th mat-header-cell *matHeaderCellDef>Remises</th>
+          <td mat-cell *matCellDef="let line">@if (line.discounts.length) { @for (discount of line.discounts; track
+            discount.id) { <div>-{{ discount.amount | currency:'TND':'DT':'1.2-2':'fr-FR' }} ({{ discount.value }}{{
+              discount.type === 'Percentage' ? '%' : ' DT' }})</div> } } @else { — }</td>
+        </ng-container>
+        <ng-container matColumnDef="taxes">
+          <th mat-header-cell *matHeaderCellDef>Taxes</th>
+          <td mat-cell *matCellDef="let line">@if (line.taxes.length) { @for (tax of line.taxes; track tax.taxId) {
+            <div>{{ tax.taxName }}: {{ tax.amount | currency:'TND':'DT':'1.2-2':'fr-FR' }}</div> } } @else { {{
+            line.montantTaxe | currency:'TND':'DT':'1.2-2':'fr-FR' }} }</td>
+        </ng-container>
+        <ng-container matColumnDef="totalLigne">
+          <th mat-header-cell *matHeaderCellDef>Total TTC</th>
+          <td mat-cell *matCellDef="let line"><strong>{{ line.totalTTC | currency:'TND':'DT':'1.2-2':'fr-FR' }}</strong>
+            <div>HT {{ line.totalLigne | currency:'TND':'DT':'1.2-2':'fr-FR' }}</div>
+          </td>
+        </ng-container>
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+      </table>
+    </div>
+  </mat-card-content></mat-card>
+@if (currentOrder.statut === 'Annulee') { <p class="notice"><mat-icon>info</mat-icon> Cette commande est annulée et ne
+  peut plus être modifiée.</p> }
+} @else { <div class="state">
+  <p>Commande introuvable.</p><a mat-button routerLink="/orders">Retour aux commandes</a>
+</div> }

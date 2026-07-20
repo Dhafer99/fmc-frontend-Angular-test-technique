@@ -1,0 +1,37 @@
+<div class="page-header">
+  <div>
+    <h1>Taxes</h1>
+    <p>Créez les taxes disponibles sur les lignes de commande.</p>
+  </div>
+</div>
+<div class="layout">
+  <mat-card><mat-card-header><mat-card-title>{{ editingId() ? 'Modifier la taxe' : 'Nouvelle taxe'
+        }}</mat-card-title></mat-card-header><mat-card-content>
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <mat-form-field appearance="outline"><mat-label>Nom</mat-label><input matInput
+            formControlName="name" /><mat-error>Nom obligatoire.</mat-error></mat-form-field>
+
+
+        <mat-form-field appearance="outline"><mat-label>Type</mat-label><mat-select formControlName="type"><mat-option
+              value="Percentage">Pourcentage</mat-option><mat-option value="FixedAmount">Montant
+              fixe</mat-option></mat-select></mat-form-field>
+        <mat-form-field appearance="outline"><mat-label>Valeur</mat-label><input matInput type="number" min="0.01"
+            step="0.01" formControlName="value" /><span matTextSuffix>{{ form.controls.type.value === 'Percentage' ? '%'
+            : 'DT' }}</span>@if (invalidPercentage()) { <mat-error>Maximum 100 %.</mat-error> }</mat-form-field>
+        <mat-form-field appearance="outline"><mat-label>Statut</mat-label><mat-select
+            formControlName="status"><mat-option value="Active">Active</mat-option><mat-option
+              value="Inactive">Inactive</mat-option></mat-select></mat-form-field>
+        <div class="actions">@if (editingId()) { <button mat-button type="button" (click)="cancel()">Annuler</button>
+          }<button mat-flat-button color="primary" type="submit"
+            [disabled]="saving() || form.invalid || invalidPercentage()">Enregistrer</button></div>
+      </form>
+    </mat-card-content></mat-card>
+  <mat-card><mat-card-header><mat-card-title>Taxes configurées</mat-card-title></mat-card-header><mat-card-content
+      class="tax-list">@for (tax of taxes(); track tax.id) { <div class="tax-row">
+        <div><strong>{{ tax.name }}</strong><span>{{ tax.value }}{{ tax.type === 'Percentage' ? ' %' : ' DT' }} · {{
+            tax.status === 'Active' ? 'Active' : 'Inactive' }}</span></div>
+        <div><button mat-icon-button type="button" (click)="edit(tax)"
+            aria-label="Modifier"><mat-icon>edit</mat-icon></button><button mat-icon-button type="button" color="warn"
+            (click)="remove(tax)" aria-label="Supprimer"><mat-icon>delete</mat-icon></button></div>
+      </div> } @empty { <p>Aucune taxe configurée.</p> }</mat-card-content></mat-card>
+</div>

@@ -30,7 +30,7 @@ export class OrderDetailPage {
   private readonly destroyRef = inject(DestroyRef);
   readonly order = signal<Order | null>(null);
   readonly loading = signal(true);
-  readonly displayedColumns = ['produit', 'quantite', 'prixUnitaire', 'totalLigne'];
+  readonly displayedColumns = ['produit', 'quantite', 'prixUnitaire', 'remises', 'taxes', 'totalLigne'];
   private readonly orderId = Number(this.route.snapshot.paramMap.get('id'));
 
   constructor() { this.refresh(); }
